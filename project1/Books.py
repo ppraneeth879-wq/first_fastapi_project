@@ -48,6 +48,7 @@ async def read_author_category_by_query(books_author: str, category: str):
             books_to_return.append(book)
     return books_to_return
 # post request needs object of Body 
+#Body() tells FastAPI: "read this parameter from the request body, not from the URL query string."
 #note get request cannot have a body!!!
 @app.post('/books6/create_book')
 async def create_book(new_book = Body()):
