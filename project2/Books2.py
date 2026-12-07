@@ -1,4 +1,5 @@
-from fastapi import *
+from fastapi import FastAPI,Body
+from pydantic import BaseModel
 
 app = FastAPI()
 
@@ -15,7 +16,14 @@ class Book:
         self.author = author
         self.description = description
         self.rating = rating
-
+        
+class BookRequest(BaseModel):
+    id: int
+    title: str
+    author: str
+    description: str
+    rating: int
+#ok
 
 BOOKS = [
     Book(1, 'Computer Science Pro', 'codingwithroby', 'A very nice book!', 5),
@@ -30,3 +38,15 @@ BOOKS = [
 async def first_api_test():
     return BOOKS 
 
+@app.post("/first_post")
+async def first_post(book_request : BookRequest):
+    new_book = Book(**book_request.dict())
+    """
+    the **book_request.dict() expands the book_request
+    datatypes into index, values and gives a book with the values from book_request
+    """ 
+    
+    print(type(new_book))
+    BOOKS.append(new_book)
+    
+    
